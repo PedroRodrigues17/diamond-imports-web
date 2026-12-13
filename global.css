@@ -7,23 +7,47 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+:root {
+    --store-black: #0b0b0b;
+    --store-text: #f2f2f2;
+    --store-muted: #bdbdbd;
+    --store-border: #333333;
+    --store-gold: #d4af37;
+    color-scheme: dark;
+}
+
 body {
-    background-color: #0a0a0a;
-    color: #ffffff;
+    background-color: var(--store-black);
+    color: var(--store-text);
     overflow-x: hidden;
+}
+
+input, select, textarea, option {
+    color: var(--store-text);
+    background-color: var(--store-black);
+    border-color: var(--store-border);
 }
 
 
 .logo {
-    width: 220px;
-    margin-bottom: 15px;
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    object-position: center;
+    margin-bottom: 8px;
 }
 
+.brand img,
+header .logo {
+    background-color: transparent;
+    mix-blend-mode: screen;
+}
 
 header {
     text-align: center;
     padding: 50px 20px;
-    border-bottom: 1px solid #d4af37;
+    background-color: #0b0b0b;
+    border-bottom: 1px solid var(--store-border);
 }
 
 header p {
@@ -82,8 +106,8 @@ header p {
 
 
 .perfume-card {
-    background: #151515;
-    border: 1px solid #222;
+    background: var(--store-black);
+    border: 1px solid var(--store-border);
     border-radius: 14px;
     overflow: hidden;
     transition: 0.3s;
@@ -103,6 +127,7 @@ header p {
     aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
+    background: var(--store-black);
 }
 
 
@@ -123,7 +148,7 @@ header p {
 }
 
 .info p {
-    color: #bbb;
+    color: var(--store-muted);
     font-size: 0.9rem;
     margin-bottom: 15px;
     min-height: 40px;
@@ -160,8 +185,9 @@ header p {
 footer {
     text-align: center;
     padding: 30px;
-    border-top: 1px solid #222;
-    color: #666;
+    border-top: 1px solid var(--store-border);
+    color: var(--store-muted);
+    background-color: var(--store-black);
     margin-top: 60px;
 }
 
@@ -172,7 +198,8 @@ footer {
     right: 25px;
     width: 65px;
     height: 65px;
-    background: #000;
+    background: var(--store-black);
+    border: 1px solid var(--store-border);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -180,6 +207,11 @@ footer {
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
     transition: 0.3s;
     z-index: 999;
+}
+
+:focus-visible {
+    outline: 3px solid var(--store-gold);
+    outline-offset: 3px;
 }
 
 .whatsapp-float img {
@@ -208,7 +240,24 @@ footer {
         padding: 30px 15px;
     }
 
+    .logo {
+        width: 56px;
+        height: 56px;
+    }
+
     .section-title {
         font-size: 1.5rem;
+
     }
+
+    .price-hidden {
+        display: block;
+        color: #d4af37; /* Cor dourada premium da sua marca */
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
 }

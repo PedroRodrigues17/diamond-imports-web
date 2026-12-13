@@ -1,9 +1,9 @@
 
 .camisas-hero {
-    background: linear-gradient(135deg, #009c3b 0%, #007a2f 40%, #002776 100%);
+    background: #0b0b0b;
     padding: 70px 20px;
     text-align: center;
-    border-bottom: 3px solid #ffdf00;
+    border-bottom: 1px solid #333333;
     position: relative;
     overflow: hidden;
 }
@@ -26,8 +26,9 @@
 
 .badge {
     display: inline-block;
-    background: #ffdf00;
-    color: #002776;
+    background: #0b0b0b;
+    color: #d4af37;
+    border: 1px solid #333333;
     font-weight: bold;
     font-size: 0.85rem;
     padding: 6px 16px;
@@ -63,12 +64,12 @@
 .img-placeholder {
     width: 100%;
     aspect-ratio: 4 / 5;
-    background: #1a1a1a;
-    border-bottom: 1px dashed #333;
+    background: #0b0b0b;
+    border-bottom: 1px dashed #333333;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #555;
+    color: #bdbdbd;
     font-size: 0.95rem;
     text-align: center;
     padding: 20px;

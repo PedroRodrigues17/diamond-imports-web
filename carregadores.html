@@ -1,162 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diamond Imports | Carregadores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101210">
+    <title>Acessórios | Diamond Imports</title>
     <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="index.css">
+    <script src="catalogo.js" defer></script>
     <script src="funcao.js" defer></script>
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEE0WEMEK"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-TXEE0WEMEK');
-</script>
-
-
 </head>
-
 <body>
-
-<header>
-    <img src="logo/logo.png" alt="Diamond Imports" class="logo">
-    <p>Luxo que marca presença</p>
-    <nav class="category-bar">
-        <a href="index.html">Home</a>
-        <a href="iphone.html">iPhones</a>
-        
-        <a href="perfumes.html">Perfumes</a>
-        <a href="fones.html">Fones</a>
-        <a href="carregadores.html" class="active">Carregadores</a>
-        <a href="camisas.html" class="active">Camisas</a>
-    </nav>
-</header>
-
-<main class="container">
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/carregador-kaidi-ip.png" alt="Carregador Kaidi iPhone Turbo">
-        <div class="info">
-            <h3>CARREGADOR KAIDI iPHONE TURBO</h3>
-            <p>Carregador completo Kaidi Turbo para iPhone.</p>
-            <span class="price">R$ 29,90</span>
-            <button onclick="comprar('Carregador Completo Kaidi iPhone Turbo - R$ 29,90')" class="btn-buy">Comprar via WhatsApp</button>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Diamond Imports, página inicial"><img src="logo/logo.jpeg" alt="Diamond Imports" width="88" height="88"></a>
+        <nav class="main-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="iphone.html">iPhones</a><a href="carregadores.html" aria-current="page">Acessórios</a><a href="perfumes.html">Perfumes</a></nav>
+        <div class="header-tools"><label class="search-box"><span class="sr-only">Buscar acessórios</span><input type="search" data-search placeholder="Buscar cabo, USB-C, película..." autocomplete="off"><span class="search-status" data-search-status role="status" aria-live="polite" hidden></span></label><button class="cart-trigger" type="button" data-cart-open aria-label="Abrir carrinho">Carrinho <span data-cart-count>0</span></button></div>
+    </header>
+    <main>
+        <section class="page-intro"><p class="eyebrow">Acessórios Diamond</p><h1>Escolha seus acessórios</h1><p>Preços mostrados são os registrados no catálogo. Confirme disponibilidade e valor final pelo WhatsApp.</p></section>
+        <nav class="catalog-filters" aria-label="Filtrar por categoria">
+            <button type="button" data-category-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" data-category-filter="Carregamento" aria-pressed="false" id="carregamento">Carregamento</button>
+            <button type="button" data-category-filter="Proteção" aria-pressed="false" id="protecao">Proteção</button>
+            <button type="button" data-category-filter="Suportes" aria-pressed="false" id="suportes">Suportes</button>
+            <button type="button" data-category-filter="Combos" aria-pressed="false" id="combos">Combos</button>
+        </nav>
+        <section class="content-section catalog-section" aria-label="Catálogo de acessórios"><div class="product-grid" data-catalog-grid></div></section>
+    </main>
+    <footer class="site-footer"><a href="index.html">Diamond Imports</a><span>© 2026 Diamond Imports</span></footer>
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <dialog class="cart-dialog" data-cart-dialog aria-labelledby="cart-title">
+        <div class="cart-header"><div><p class="eyebrow">Solicitação de pedido</p><h2 id="cart-title">Seu carrinho</h2></div><button class="icon-button" type="button" data-cart-close aria-label="Fechar carrinho">Fechar</button></div>
+        <div data-cart-items></div>
+        <div class="cart-summary"><div class="subtotal"><span>Subtotal dos produtos</span><strong data-cart-subtotal>R$ 0,00</strong></div>
+            <fieldset class="fulfillment"><legend>Como prefere receber?</legend><label><input type="radio" name="fulfillment" value="retirada" checked> Retirada a combinar</label><label><input type="radio" name="fulfillment" value="entrega"> Entrega a combinar</label></fieldset>
+            <p class="cart-disclaimer">Disponibilidade, entrega e pagamento são confirmados pelo WhatsApp.</p><button class="button button-dark checkout-button" type="button" data-checkout disabled>Enviar pedido pelo WhatsApp</button>
         </div>
-    </div>
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/carregador-kaidi.png" alt="Carregador Kaidi Tipo-C 20W">
-        <div class="info">
-            <h3>CARREGADOR KAIDI TIPO-C 20W</h3>
-            <p>Ideal para quem busca segurança e qualidade.</p>
-            <span class="price">R$ 29,90</span>
-            <button onclick="comprar('Carregador Kaidi Tipo-C 20W - R$ 29,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/cabo-kaidi-ip.png" alt="Cabo Kaidi iPhone">
-        <div class="info">
-            <h3>CABO DE CARREGAMENTO KAIDI</h3>
-            <p>Cabos Kaidi para iPhone — qualidade e segurança.</p>
-            <span class="price">R$ 14,90</span>
-            <button onclick="comprar('Cabo de Carregamento Kaidi iPhone - R$ 14,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/cabos coloridos (2).png" alt="Cabos Coloridos">
-        <div class="info">
-            <h3>CABOS COLORIDOS</h3>
-            <p>Disponível para todos os modelos. Consulte as cores disponíveis.</p>
-            <span class="price">R$ 9,90</span>
-            <button onclick="comprar('Cabos Coloridos - R$ 9,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/portatil-10.000.png" alt="Carregador Portátil por Indução">
-        <div class="info">
-            <h3>CARREGADOR PORTÁTIL POR INDUÇÃO</h3>
-            <p>Carregamento por indução e por cabo. Prático e potente.</p>
-            <span class="price">R$ 84,90</span>
-            <button onclick="comprar('Carregador Portátil por Indução 10.000mAh - R$ 84,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-    <div class="perfume-card">
-        <img src="imagens-carregadores/portatil-20.000.png" alt="Carregador Portátil 20.000mAh">
-        <div class="info">
-            <h3>CARREGADOR PORTÁTIL 20.000MAH</h3>
-            <p>Consulte disponibilidade de modelos. Imagem meramente ilustrativa.</p>
-            <span class="price">R$ 109,90</span>
-            <button onclick="comprar('Carregador Portátil 20.000mAh - R$ 109,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-      <div class="perfume-card">
-        <img src="imagens-carregadores/fonte-20W.png" alt="Fonte-carregador
-         ">
-        <div class="info">
-            <h3>Fonte 20W Tipo-C </h3>
-            <p>Fontes a partir de 10W, com saídas USB e Tipo-C. Consulte os modelos disponíveis.</p>
-            <span class="price">R$ 29,90</span>
-            <button onclick="comprar('Fonte Tipo-C - R$ 29,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-    
-      <div class="perfume-card">
-        <img src="imagens-carregadores/cabo-tipocIOS.png" alt="cabo-tipocIOS">
-        <div class="info">
-            <h3>Cabo Tipo-C para IOS</h3>
-            <p>Cabo USB-C 1m para carregamento rápido e transferência de dados, com alta durabilidade e compatibilidade com diversos dispositivos.</p>
-            <span class="price">R$ 19,90</span>
-            <button onclick="comprar('cabo-tipocIOS - R$ 19,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-    <div class="perfume-card">
-        <img src="imagens-carregadores/CABO-KAIDI-LIGHT.png" alt="cabo-tipocIOS">
-        <div class="info">
-            <h3>Cabo Tipo-C para IOS</h3>
-            <p>Cabo Lightning Kaidi 1m com carregamento turbo, resistente e ideal para uso diário.</p>
-            <span class="price">R$ 24,90</span>
-            <button onclick="comprar('cabo-tipocIOS KAIDI - R$ 24,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-   
-     <div class="perfume-card">
-        <img src="imagens-carregadores/cabo-4em1.png" alt="Cabo Magnético 4 em 1 ">
-        <div class="info">
-            <h3>Cabo Magnético 4 em 1 Turbo Fast Charge</h3>
-            <p>Cabo magnético 4 em 1 com carregamento rápido e conexão inteligente. Compatível com iPhone, Android e USB-C, ideal para praticidade no dia a dia com encaixe fácil e seguro.</p>
-            <span class="price">R$ 24,90</span>
-            <button onclick="comprar('cabo-tipocIOS KAIDI - R$ 24,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-
-    
-     <div class="perfume-card">
-        <img src="imagens-carregadores/power-bank-energ-solar.png" alt="Power Bank Solar ">
-        <div class="info">
-            <h3>Power Bank Solar 10000mAh Portátil</h3>
-            <p>Carregador portátil de alta capacidade (10.000mAh) com recarga solar, ideal para viagens e emergências. Possui múltiplas saídas USB, design resistente e longa duração para manter seus dispositivos sempre carregados.</p>
-            <span class="price">R$ 85,90</span>
-            <button onclick="comprar('Power Bank Solar 10000mAh Portátil - R$85,90')" class="btn-buy">Comprar via WhatsApp</button>
-        </div>
-    </div>
-   
-
-</main>
-
-<footer>
- © 2026 Diamond Imports — Todos os direitos reservados
-</footer>
-
-<a href="https://wa.me/558398018453" class="whatsapp-float" target="_blank">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-</a>
-
+    </dialog>
 </body>
 </html>
